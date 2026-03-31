@@ -1,0 +1,2827 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cool Flow | Acoustic Collective | Cebu</title>
+  <meta name="description" content="Cool Flow - Premium acoustic collective from Cebu, Philippines. Raw sound, honest vocals, and intimate sessions by Burn Larido and Mark Kim." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #030303;
+      --bg-secondary: #080808;
+      --bg-tertiary: #0f0f0f;
+      --accent: #e8a05a;
+      --accent-light: #f5c49a;
+      --accent-dark: #c4853f;
+      --glass: rgba(255, 255, 255, 0.03);
+      --glass-strong: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(232, 160, 90, 0.4);
+      --text: #ffffff;
+      --text-secondary: #e0e0e0;
+      --muted: #888888;
+      --muted-dark: #444444;
+      --glow: rgba(232, 160, 90, 0.15);
+      --glow-strong: rgba(232, 160, 90, 0.4);
+      --gradient-gold: linear-gradient(135deg, #e8a05a 0%, #f5c49a 50%, #e8a05a 100%);
+      --gradient-dark: linear-gradient(180deg, rgba(3,3,3,0) 0%, var(--bg) 100%);
+      --shadow-elevated: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
+    }
+
+    * { 
+      box-sizing: border-box; 
+      margin: 0; 
+      padding: 0; 
+    }
+    
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
+    
+    body { 
+      background-color: var(--bg); 
+      color: var(--text); 
+      font-family: 'Plus Jakarta Sans', sans-serif; 
+      overflow-x: hidden;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      cursor: none;
+    }
+
+    /* Custom Cursor */
+    .cursor {
+      position: fixed;
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 99999;
+      transition: transform 0.15s var(--ease-out-expo), 
+                  width 0.3s var(--ease-out-expo), 
+                  height 0.3s var(--ease-out-expo),
+                  background 0.3s ease,
+                  mix-blend-mode 0.3s ease;
+      transform: translate(-50%, -50%);
+      mix-blend-mode: difference;
+    }
+    
+    .cursor.hover {
+      width: 60px;
+      height: 60px;
+      background: rgba(232, 160, 90, 0.1);
+      border-color: transparent;
+    }
+    
+    .cursor.click {
+      transform: translate(-50%, -50%) scale(0.8);
+    }
+
+    .cursor-dot {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 99999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease;
+    }
+
+    @media (pointer: coarse) {
+      .cursor, .cursor-dot { display: none; }
+      body { cursor: auto; }
+    }
+
+    /* Noise Overlay */
+    .noise {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9998;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      animation: noise 0.5s steps(5) infinite;
+    }
+
+    @keyframes noise {
+      0%, 100% { transform: translate(0, 0); }
+      10% { transform: translate(-5%, -5%); }
+      20% { transform: translate(-10%, 5%); }
+      30% { transform: translate(5%, -10%); }
+      40% { transform: translate(-5%, 15%); }
+      50% { transform: translate(-10%, 5%); }
+      60% { transform: translate(15%, 0); }
+      70% { transform: translate(0, 10%); }
+      80% { transform: translate(-15%, 0); }
+      90% { transform: translate(10%, 5%); }
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 4px;
+      transition: background 0.3s;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+
+    /* Selection */
+    ::selection {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    /* Typography */
+    .text-gradient {
+      background: var(--gradient-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .text-scramble {
+      display: inline-block;
+    }
+
+    /* Navigation */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 24px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.6s var(--ease-out-expo);
+      background: transparent;
+    }
+    
+    .nav.visible {
+      background: rgba(3, 3, 3, 0.85);
+      backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 48px;
+    }
+
+    .nav-logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -2px;
+      background: var(--gradient-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 48px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: color 0.3s ease;
+      position: relative;
+      padding: 8px 0;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width 0.4s var(--ease-out-expo);
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 28px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.4s var(--ease-out-expo);
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px var(--glow);
+    }
+
+    /* Mobile Menu */
+    .mobile-menu-btn {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      z-index: 1001;
+      padding: 10px;
+    }
+
+    .mobile-menu-btn span {
+      width: 28px;
+      height: 2px;
+      background: var(--text);
+      transition: all 0.4s var(--ease-out-expo);
+      transform-origin: center;
+    }
+
+    .mobile-menu-btn.active span:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
+
+    .mobile-menu-btn.active span:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    .mobile-menu-btn.active span:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(3, 3, 3, 0.98);
+        backdrop-filter: blur(20px);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 32px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.4s ease;
+      }
+      
+      .nav-links.active {
+        opacity: 1;
+        pointer-events: all;
+      }
+      
+      .nav-link {
+        font-size: 1.5rem;
+      }
+      
+      .mobile-menu-btn {
+        display: flex;
+      }
+      
+      .nav { padding: 20px 24px; }
+      .nav.visible { padding: 16px 24px; }
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      width: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .hero-video {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(0.4) brightness(0.3) contrast(1.2);
+      transform: scale(1.1);
+      animation: heroZoom 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes heroZoom {
+      from { transform: scale(1.1); }
+      to { transform: scale(1.2); }
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(circle at 50% 50%, transparent 0%, var(--bg) 100%),
+        linear-gradient(to bottom, rgba(3,3,3,0.3) 0%, transparent 40%, var(--bg) 100%);
+      z-index: 2;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      max-width: 1000px;
+      padding: 0 40px;
+      perspective: 1000px;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.3rem;
+      color: var(--accent);
+      letter-spacing: 4px;
+      margin-bottom: 24px;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 1s var(--ease-out-expo) 0.5s forwards;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .hero-eyebrow::before,
+    .hero-eyebrow::after {
+      content: '';
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+
+    .hero-title {
+      font-size: clamp(4rem, 15vw, 10rem);
+      font-weight: 900;
+      letter-spacing: -8px;
+      line-height: 0.9;
+      margin-bottom: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-title-line {
+      display: block;
+      overflow: hidden;
+    }
+
+    .hero-title-text {
+      display: block;
+      background: linear-gradient(to bottom, #fff 0%, rgba(255,255,255,0.7) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      transform: translateY(100%) rotateX(20deg);
+      opacity: 0;
+      animation: titleReveal 1.2s var(--ease-out-expo) 0.8s forwards;
+      transform-origin: bottom;
+    }
+
+    @keyframes titleReveal {
+      to {
+        transform: translateY(0) rotateX(0);
+        opacity: 1;
+      }
+    }
+
+    .hero-subtitle {
+      font-size: 1.25rem;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 48px;
+      line-height: 1.8;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 1s var(--ease-out-expo) 1.2s forwards;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 1s var(--ease-out-expo) 1.4s forwards;
+    }
+
+    .btn-magnetic {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 48px;
+      border-radius: 100px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.3s var(--ease-out-expo);
+    }
+
+    .btn-primary-magnetic {
+      background: var(--gradient-gold);
+      color: var(--bg);
+      border: none;
+      box-shadow: 0 10px 40px rgba(232, 160, 90, 0.3);
+    }
+
+    .btn-secondary-magnetic {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-magnetic:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-text {
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn-fill {
+      position: absolute;
+      inset: 0;
+      background: var(--accent-light);
+      transform: translateY(100%);
+      transition: transform 0.4s var(--ease-out-expo);
+    }
+
+    .btn-magnetic:hover .btn-fill {
+      transform: translateY(0);
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 48px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      opacity: 0;
+      animation: fadeUp 1s var(--ease-out-expo) 2s forwards;
+    }
+
+    .scroll-text {
+      font-size: 0.7rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--muted);
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 80px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll-line::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 30%;
+      background: var(--accent);
+      animation: scrollDown 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollDown {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(400%); }
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Section Base */
+    section {
+      position: relative;
+      width: 100%;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+
+    @media (max-width: 768px) {
+      .container { padding: 0 24px; }
+    }
+
+    /* Section Header */
+    .section-header {
+      margin-bottom: 80px;
+      position: relative;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.8rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 24px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s var(--ease-out-expo);
+    }
+
+    .section-eyebrow::before {
+      content: '';
+      width: 48px;
+      height: 1px;
+      background: var(--accent);
+      transition: width 0.8s var(--ease-out-expo);
+    }
+
+    .section-header.in-view .section-eyebrow {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-header.in-view .section-eyebrow::before {
+      width: 64px;
+    }
+
+    .section-title {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -3px;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s var(--ease-out-expo) 0.1s;
+    }
+
+    .section-header.in-view .section-title {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 1.2rem;
+      max-width: 600px;
+      line-height: 1.8;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s var(--ease-out-expo) 0.2s;
+    }
+
+    .section-header.in-view .section-subtitle {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Artists Section */
+    .artists-section {
+      padding: 160px 0;
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .artists-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+    }
+
+    .artists-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 48px;
+    }
+
+    .artist-card {
+      position: relative;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      overflow: hidden;
+      transition: all 0.6s var(--ease-out-expo);
+      transform-style: preserve-3d;
+      perspective: 1000px;
+    }
+
+    .artist-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-10px);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+    }
+
+    .artist-image {
+      width: 100%;
+      height: 400px;
+      background: linear-gradient(135deg, var(--bg-tertiary) 0%, var(--bg-secondary) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .artist-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, var(--bg-secondary) 0%, transparent 50%);
+    }
+
+    .artist-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+      color: var(--glass-strong);
+    }
+
+    .artist-content {
+      padding: 40px;
+      position: relative;
+    }
+
+    .artist-name {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .artist-role {
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .artist-bio {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 24px;
+      font-size: 0.95rem;
+    }
+
+    .artist-stats {
+      display: flex;
+      gap: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .artist-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .artist-stat-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .artist-stat-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .artist-social {
+      position: absolute;
+      top: 40px;
+      right: 40px;
+      display: flex;
+      gap: 12px;
+    }
+
+    .artist-social-link {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      text-decoration: none;
+      transition: all 0.3s var(--ease-out-expo);
+      font-size: 0.9rem;
+    }
+
+    .artist-social-link:hover {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    @media (max-width: 968px) {
+      .artists-grid { grid-template-columns: 1fr; }
+      .artist-image { height: 300px; }
+    }
+
+    /* Video Filter Section */
+    .videos-section {
+      padding: 160px 0;
+      background: var(--bg-secondary);
+      position: relative;
+    }
+
+    .video-filters {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 12px 28px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.4s var(--ease-out-expo);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .filter-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.4s var(--ease-out-expo);
+      z-index: 0;
+    }
+
+    .filter-btn span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      color: var(--bg);
+      border-color: var(--accent);
+    }
+
+    .filter-btn:hover::before,
+    .filter-btn.active::before {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 32px;
+    }
+
+    .video-card {
+      background: var(--bg);
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: all 0.5s var(--ease-out-expo);
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .video-card.hidden {
+      display: none;
+    }
+
+    .video-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      border-color: var(--accent);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .video-thumbnail {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .video-thumbnail img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease-out-expo), filter 0.3s;
+      filter: brightness(0.8);
+    }
+
+    .video-card:hover .video-thumbnail img {
+      transform: scale(1.1);
+      filter: brightness(0.6);
+    }
+
+    .play-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.8);
+      width: 80px;
+      height: 80px;
+      background: var(--gradient-gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: all 0.4s var(--ease-out-expo);
+      box-shadow: 0 10px 30px rgba(232, 160, 90, 0.4);
+    }
+
+    .play-icon::after {
+      content: '▶';
+      color: var(--bg);
+      font-size: 1.5rem;
+      margin-left: 4px;
+    }
+
+    .video-card:hover .play-icon {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .video-duration {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      background: rgba(0,0,0,0.8);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      backdrop-filter: blur(10px);
+    }
+
+    .video-info {
+      padding: 28px;
+    }
+
+    .video-meta-top {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .video-category {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .video-date {
+      color: var(--muted);
+    }
+
+    .video-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 16px;
+      color: var(--text);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .video-stats {
+      display: flex;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .video-stat {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    @media (max-width: 768px) {
+      .videos-grid { grid-template-columns: 1fr; }
+      .video-filters { justify-content: center; }
+    }
+
+    /* Clips Section */
+    .clips-section {
+      padding: 120px 0;
+      background: var(--bg);
+    }
+
+    .clips-scroll {
+      display: flex;
+      gap: 24px;
+      overflow-x: auto;
+      padding: 20px 0 40px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .clips-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .clip-card {
+      flex: 0 0 300px;
+      scroll-snap-align: start;
+      background: var(--bg-secondary);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: all 0.4s var(--ease-out-expo);
+      cursor: pointer;
+    }
+
+    .clip-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+    }
+
+    .clip-thumbnail {
+      position: relative;
+      width: 100%;
+      padding-bottom: 177.77%; /* 9:16 */
+      overflow: hidden;
+    }
+
+    .clip-thumbnail img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+
+    .clip-card:hover .clip-thumbnail img {
+      transform: scale(1.05);
+    }
+
+    .clip-play {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60px;
+      height: 60px;
+      background: rgba(232, 160, 90, 0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .clip-card:hover .clip-play {
+      opacity: 1;
+    }
+
+    .clip-info {
+      padding: 20px;
+    }
+
+    .clip-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      line-height: 1.4;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .clip-views {
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* Gallery Section */
+    .gallery-section {
+      padding: 160px 0;
+      background: var(--bg-secondary);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 300px;
+      gap: 24px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      transition: all 0.5s var(--ease-out-expo);
+    }
+
+    .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+    .gallery-item:nth-child(4) { grid-column: span 2; }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: all 0.6s var(--ease-out-expo);
+      filter: saturate(0.6) brightness(0.7);
+    }
+
+    .gallery-item:hover {
+      border-color: var(--accent);
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1);
+      filter: saturate(1) brightness(0.9);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(3,3,3,0.9) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 32px;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    .gallery-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      transform: translateY(20px);
+      transition: transform 0.4s var(--ease-out-expo);
+    }
+
+    .gallery-item:hover .gallery-title {
+      transform: translateY(0);
+    }
+
+    .gallery-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+      transform: translateY(20px);
+      transition: transform 0.4s var(--ease-out-expo) 0.05s;
+    }
+
+    .gallery-item:hover .gallery-desc {
+      transform: translateY(0);
+    }
+
+    @media (max-width: 968px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 200px;
+      }
+      .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+      .gallery-item:nth-child(4) { grid-column: span 2; }
+    }
+
+    /* Gear Section */
+    .gear-section {
+      padding: 160px 0;
+      background: var(--bg);
+    }
+
+    .gear-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .gear-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.5s var(--ease-out-expo);
+      transform-style: preserve-3d;
+    }
+
+    .gear-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--gradient-gold);
+      transform: scaleX(0);
+      transition: transform 0.5s var(--ease-out-expo);
+    }
+
+    .gear-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-10px);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+    }
+
+    .gear-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .gear-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 24px;
+      transition: all 0.4s;
+    }
+
+    .gear-card:hover .gear-icon {
+      background: var(--accent);
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .gear-name {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .gear-desc {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    .gear-specs {
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .gear-spec {
+      padding: 6px 12px;
+      background: var(--glass);
+      border-radius: 20px;
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    @media (max-width: 968px) {
+      .gear-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .gear-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Contact Section */
+    .contact-section {
+      padding: 160px 0;
+      background: var(--bg-secondary);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-section::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle, var(--glow) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-info h2 {
+      font-size: clamp(2.5rem, 4vw, 3.5rem);
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+    }
+
+    .contact-desc {
+      color: var(--muted);
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-bottom: 48px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 24px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      text-decoration: none;
+      color: var(--text);
+      transition: all 0.4s var(--ease-out-expo);
+    }
+
+    .contact-link:hover {
+      border-color: var(--accent);
+      transform: translateX(10px);
+      background: var(--bg-tertiary);
+    }
+
+    .contact-link-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--glass);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      color: var(--accent);
+      transition: all 0.4s;
+    }
+
+    .contact-link:hover .contact-link-icon {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    .contact-link-text h4 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .contact-link-text p {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    /* Form */
+    .contact-form {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      padding: 48px;
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .form-group {
+      margin-bottom: 28px;
+      position: relative;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .form-input {
+      width: 100%;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      padding: 18px 24px;
+      color: var(--text);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      transition: all 0.3s var(--ease-out-expo);
+      outline: none;
+    }
+
+    .form-input:focus {
+      border-color: var(--accent);
+      background: var(--bg-tertiary);
+      box-shadow: 0 0 0 4px var(--glow);
+    }
+
+    .form-input::placeholder {
+      color: var(--muted-dark);
+    }
+
+    textarea.form-input {
+      resize: vertical;
+      min-height: 140px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 22px;
+      background: var(--gradient-gold);
+      border: none;
+      border-radius: 12px;
+      color: var(--bg);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s var(--ease-out-expo);
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 40px rgba(232, 160, 90, 0.3);
+      letter-spacing: 3px;
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+
+    @media (max-width: 968px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .contact-form { padding: 32px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    /* Footer */
+    .footer {
+      padding: 80px 0 40px;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      position: relative;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 64px;
+      margin-bottom: 64px;
+    }
+
+    .footer-brand {
+      max-width: 300px;
+    }
+
+    .footer-logo {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: -2px;
+      background: var(--gradient-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+      display: inline-block;
+    }
+
+    .footer-tagline {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 0.95rem;
+      font-style: italic;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .footer-heading {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--text);
+      margin-bottom: 24px;
+      font-weight: 700;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: all 0.3s;
+      display: inline-block;
+    }
+
+    .footer-link:hover {
+      color: var(--accent);
+      transform: translateX(5px);
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .footer-social {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      text-decoration: none;
+      transition: all 0.4s var(--ease-out-expo);
+      font-size: 1.1rem;
+    }
+
+    .footer-social:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--bg);
+      transform: translateY(-5px);
+    }
+
+    .footer-bottom {
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-copyright {
+      color: var(--muted-dark);
+      font-size: 0.85rem;
+    }
+
+    .footer-location {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 968px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+      }
+      .footer-brand {
+        grid-column: span 2;
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-brand { grid-column: span 1; }
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    /* Video Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 3, 3, 0.98);
+      z-index: 10000;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .modal.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-content {
+      width: 100%;
+      max-width: 1200px;
+      aspect-ratio: 16/9;
+      position: relative;
+      transform: scale(0.9);
+      transition: transform 0.4s var(--ease-out-expo);
+    }
+
+    .modal.active .modal-content {
+      transform: scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: -60px;
+      right: 0;
+      width: 48px;
+      height: 48px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      color: var(--text);
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+
+    .modal-close:hover {
+      background: var(--accent);
+      color: var(--bg);
+      transform: rotate(90deg);
+    }
+
+    .modal iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 16px;
+      box-shadow: 0 50px 100px rgba(0,0,0,0.5);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 40px;
+      right: 40px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      padding: 20px 28px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.5s var(--ease-out-expo);
+      z-index: 9999;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(74, 222, 128, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #4ade80;
+      font-size: 1.2rem;
+    }
+
+    .toast-content h4 {
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .toast-content p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Loading Animation */
+    .loader {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      transition: opacity 0.6s ease, visibility 0.6s;
+    }
+
+    .loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-text {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: 8px;
+      background: var(--gradient-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      overflow: hidden;
+    }
+
+    .loader-bar {
+      width: 200px;
+      height: 2px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .loader-progress {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 0;
+      background: var(--accent);
+      animation: loadProgress 2s ease-in-out forwards;
+    }
+
+    @keyframes loadProgress {
+      0% { width: 0; }
+      50% { width: 40%; }
+      100% { width: 100%; }
+    }
+
+    /* Utilities */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1s var(--ease-out-expo);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stagger-1 { transition-delay: 0.1s; }
+    .stagger-2 { transition-delay: 0.2s; }
+    .stagger-3 { transition-delay: 0.3s; }
+    .stagger-4 { transition-delay: 0.4s; }
+
+    /* Responsive Utilities */
+    @media (max-width: 768px) {
+      .hero-title { letter-spacing: -4px; }
+      .section-title { letter-spacing: -2px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loader -->
+  <div class="loader" id="loader">
+    <div class="loader-text">COOL FLOW</div>
+    <div class="loader-bar">
+      <div class="loader-progress"></div>
+    </div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- Noise Overlay -->
+  <div class="noise"></div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">
+    <div class="toast-icon">✓</div>
+    <div class="toast-content">
+      <h4>Message Sent!</h4>
+      <p>We'll get back to you within 24 hours.</p>
+    </div>
+  </div>
+
+  <!-- Video Modal -->
+  <div class="modal" id="videoModal" onclick="closeModal(event)">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <iframe id="modalIframe" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="navbar">
+    <a href="#" class="nav-logo" data-cursor="hover">COOL FLOW</a>
+    
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#artists" class="nav-link" data-cursor="hover">Artists</a></li>
+      <li><a href="#videos" class="nav-link" data-cursor="hover">Videos</a></li>
+      <li><a href="#clips" class="nav-link" data-cursor="hover">Clips</a></li>
+      <li><a href="#gallery" class="nav-link" data-cursor="hover">Gallery</a></li>
+      <li><a href="#gear" class="nav-link" data-cursor="hover">Gear</a></li>
+      <li><a href="#contact" class="nav-cta" data-cursor="hover">Get in Touch</a></li>
+    </ul>
+
+    <div class="mobile-menu-btn" id="mobileMenuBtn" data-cursor="hover">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero" id="hero">
+    <div class="hero-bg">
+      <iframe 
+        class="hero-video" 
+        src="https://www.youtube.com/embed/Qw-fSrTHycY?autoplay=1&mute=1&controls=0&loop=1&playlist=Qw-fSrTHycY&start=10&rel=0" 
+        allow="autoplay; encrypted-media" 
+        title="Cool Flow Background">
+      </iframe>
+    </div>
+    <div class="hero-overlay"></div>
+    
+    <div class="hero-content">
+      <div class="hero-eyebrow">Acoustic Collective</div>
+      <h1 class="hero-title">
+        <span class="hero-title-line">
+          <span class="hero-title-text">COOL</span>
+        </span>
+        <span class="hero-title-line">
+          <span class="hero-title-text">FLOW</span>
+        </span>
+      </h1>
+      <p class="hero-subtitle">
+        Raw sound. Honest vocals. Intimate sessions from the heart of Cebu. 
+        Experience music stripped to its purest form.
+      </p>
+      <div class="hero-buttons">
+        <a href="#videos" class="btn-magnetic btn-primary-magnetic" data-cursor="hover">
+          <span class="btn-fill"></span>
+          <span class="btn-text">Watch Videos</span>
+        </a>
+        <a href="#artists" class="btn-magnetic btn-secondary-magnetic" data-cursor="hover">
+          <span class="btn-text">Meet the Artists</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <span class="scroll-text">Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </header>
+
+  <!-- Artists Section -->
+  <section class="artists-section" id="artists">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">The Collective</div>
+        <h2 class="section-title">Meet the Artists</h2>
+        <p class="section-subtitle">The voices behind the raw acoustic sound of Cool Flow. Based in Danao City, Cebu.</p>
+      </div>
+
+      <div class="artists-grid">
+        <!-- Burn Larido -->
+        <div class="artist-card reveal" data-cursor="hover">
+          <div class="artist-image">
+            <div class="artist-placeholder">🎸</div>
+          </div>
+          <div class="artist-content">
+            <div class="artist-social">
+              <a href="#" class="artist-social-link" data-cursor="hover">IG</a>
+              <a href="#" class="artist-social-link" data-cursor="hover">YT</a>
+              <a href="#" class="artist-social-link" data-cursor="hover">FB</a>
+            </div>
+            <h3 class="artist-name">Burn Larido</h3>
+            <div class="artist-role">Lead Vocalist & Guitarist</div>
+            <p class="artist-bio">
+              The soulful voice behind Cool Flow's most popular covers. Burn brings raw emotion 
+              and technical precision to every session, from Lukas Graham's "7 Years" to 
+              Coldplay's "Fix You."
+            </p>
+            <div class="artist-stats">
+              <div class="artist-stat">
+                <span class="artist-stat-value">15+</span>
+                <span class="artist-stat-label">Covers</span>
+              </div>
+              <div class="artist-stat">
+                <span class="artist-stat-value">35K</span>
+                <span class="artist-stat-label">Views</span>
+              </div>
+              <div class="artist-stat">
+                <span class="artist-stat-value">4.3K</span>
+                <span class="artist-stat-label">Fans</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mark Kim -->
+        <div class="artist-card reveal stagger-1" data-cursor="hover">
+          <div class="artist-image">
+            <div class="artist-placeholder">🎵</div>
+          </div>
+          <div class="artist-content">
+            <div class="artist-social">
+              <a href="#" class="artist-social-link" data-cursor="hover">IG</a>
+              <a href="#" class="artist-social-link" data-cursor="hover">YT</a>
+              <a href="#" class="artist-social-link" data-cursor="hover">FB</a>
+            </div>
+            <h3 class="artist-name">Mark Kim</h3>
+            <div class="artist-role">Vocalist & Guitarist</div>
+            <p class="artist-bio">
+              Bringing a fresh indie perspective to the collective. Mark's unique interpretations 
+              of tracks like "THE SHADE" by Rex Orange County showcase his versatility and 
+              modern musical sensibilities.
+            </p>
+            <div class="artist-stats">
+              <div class="artist-stat">
+                <span class="artist-stat-value">10+</span>
+                <span class="artist-stat-label">Covers</span>
+              </div>
+              <div class="artist-stat">
+                <span class="artist-stat-value">5K</span>
+                <span class="artist-stat-label">Views</span>
+              </div>
+              <div class="artist-stat">
+                <span class="artist-stat-value">500+</span>
+                <span class="artist-stat-label">Likes</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Videos Section -->
+  <section class="videos-section" id="videos">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Full Sessions</div>
+        <h2 class="section-title">Complete Performances</h2>
+        <p class="section-subtitle">High-fidelity acoustic sessions recorded in intimate settings across Cebu.</p>
+      </div>
+
+      <div class="video-filters">
+        <button class="filter-btn active" data-filter="all" data-cursor="hover"><span>All Videos</span></button>
+        <button class="filter-btn" data-filter="burn" data-cursor="hover"><span>Burn Larido</span></button>
+        <button class="filter-btn" data-filter="mark" data-cursor="hover"><span>Mark Kim</span></button>
+        <button class="filter-btn" data-filter="popular" data-cursor="hover"><span>Most Popular</span></button>
+      </div>
+
+      <div class="videos-grid" id="videosGrid">
+        <!-- Raining in Manila -->
+        <div class="video-card" data-category="burn popular" data-cursor="hover" onclick="openModal('a1cikncJrsE')">
+          <div class="video-thumbnail">
+            <img src="https://img.youtube.com/vi/a1cikncJrsE/maxresdefault.jpg" alt="Raining in Manila" loading="lazy">
+            <div class="play-icon"></div>
+            <span class="video-duration">4:32</span>
+          </div>
+          <div class="video-info">
+            <div class="video-meta-top">
+              <span class="video-category">Acoustic Cover</span>
+              <span class="video-date">2 years ago</span>
+            </div>
+            <h3 class="video-title">Raining in Manila - Lola Amour</h3>
+            <div class="video-stats">
+              <span class="video-stat">▶ 20K views</span>
+              <span class="video-stat">• Burn Larido</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Imagine -->
+        <div class="video-card" data-category="burn popular" data-cursor="hover" onclick="openModal('zc0TtLWwb3k')">
+          <div class="video-thumbnail">
+            <img src="https://img.youtube.com/vi/zc0TtLWwb3k/maxresdefault.jpg" alt="Imagine" loading="lazy">
+            <div class="play-icon"></div>
+            <span class="video-duration">3:15</span>
+          </div>
+          <div class="video-info">
+            <div class="video-meta-top">
+              <span class="video-category">Classic Cover</span>
+              <span class="video-date">3 years ago</span>
+            </div>
+            <h3 class="video-title">Imagine - John Lennon</h3>
+            <div class="video-stats">
+              <span class="video-stat">▶ 14K views</span>
+              <span class="video-stat">• Burn Larido</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- As Long As It Matters -->
+        <div class="video-card" data-category="burn popular" data-cursor="hover" onclick="openModal('Mio_wlkL_IU')">
+          <div class="video-thumbnail">
+            <img src="https://img.youtube.com/vi/Mio_wlkL_IU/maxresdefault.jpg" alt="As Long As It Matters" loading="lazy">
+            <div class="play-icon"></div>
+            <span class="video-duration">4:08</span>
+          </div>
+          <div class="video-info">
+            <div class="video-meta-top">
+              <span class="video-category">90s Cover</span>
+              <span class="video-date">3 years ago</span>
+            </div>
+            <h3 class="video-title">As Long As It Matters - Gin Blossoms</h3>
+            <div class="video-stats">
+              <span class="video-stat">▶ 11K views</span>
+              <span class="video-stat">• Burn Larido</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Until I Found You -->
+        <div class="video-card" data-category="burn popular" data-cursor="hover" onclick="openModal('67JeeHhWTEM')">
+          <div class="video-thumbnail">
+            <img src="https://img.youtube.com/vi/67JeeHhWTEM/maxresdefault.jpg" alt="Until I Found You" loading="lazy">
+            <div class="play-icon"></div>
+            <span class="video-duration">3:45</span>
+          </div>
+          <div class="video-info">
+            <div class="video-meta-top">
+              <span class="video-category">Acoustic Cover</span>
+              <span class="video-date">3 years ago</span>
+            </div>
+            <h3 class="video-title">Until I Found You - Stephen Sanchez</h3>
+            <div class="video-stats">
+              <span class="video-stat">▶ 10K views</span>
+              <span class="video-stat">• Burn Larido</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Crooked Eyes -->
+        <div class="video-card" data-category="burn" data-cursor="hover" onclick="openModal('L-Xf4Rf8QfU')">
+          <div class="video-thumbnail">
+            <img src="https://img.youtube.com/vi/L-Xf4Rf8QfU/maxresdefault.jpg" alt="Crooked Eyes" loading="lazy">
+            <div class="play-icon"></div>
+            <span class="video-duration">4:22</span>
+          </div>
+          <div class="video-info">
+            <div class="video-meta-top">
+              <span class="video-category">Indie Cover</span>
+              <span class="video-date">3 years ago</span>
+            </div>
+            <h3 class="video-title">Crooked Eyes - Sticky Fingers</h3>
+            <div class="video-stats">
+              <span class="video-stat">▶ 7K views</span>
+              <span class="video-stat">• Burn Larido</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- THE SHADE -->
+        <div class="video-card" data-category="mark" data-cursor="hover" onclick="openModal('dQIkRXH3dzM')">
+          <div class="video-thumbnail">
+            <img src="https://img.youtube.com/vi/dQIkRXH3dzM/maxresdefault.jpg" alt="THE SHADE" loading="lazy">
+            <div class="play-icon"></div>
+            <span class="video-duration">3:08</span>
+          </div>
+          <div class="video-info">
+            <div class="video-meta-top">
+              <span class="video-category">Indie Pop</span>
+              <span class="video-date">3 months ago</span>
+            </div>
+            <h3 class="video-title">THE SHADE - Rex Orange County</h3>
+            <div class="video-stats">
+              <span class="video-stat">▶ 144 views</span>
+              <span class="video-stat">• Mark Kim</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7 Years -->
+        <div class="video-card" data-category="burn" data-cursor="hover" onclick="openModal('mzZWkLELP2k')">
+          <div class="video-thumbnail">
+            <img src="https://img.youtube.com/vi/mzZWkLELP2k/maxresdefault.jpg" alt="7 Years" loading="lazy">
+            <div class="play-icon"></div>
+            <span class="video-duration">4:05</span>
+          </div>
+          <div class="video-info">
+            <div class="video-meta-top">
+              <span class="video-category">Pop Cover</span>
+              <span class="video-date">5 months ago</span>
+            </div>
+            <h3 class="video-title">7 Years - Lukas Graham</h3>
+            <div class="video-stats">
+              <span class="video-stat">▶ 588 views</span>
+              <span class="video-stat">• Burn Larido</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Moonlight Over Paris -->
+        <div class="video-card" data-category="burn" data-cursor="hover" onclick="openModal('O8nO1YcKUSg')">
+          <div class="video-thumbnail">
+            <img src="https://img.youtube.com/vi/O8nO1YcKUSg/maxresdefault.jpg" alt="Moonlight Over Paris" loading="lazy">
+            <div class="play-icon"></div>
+            <span class="video-duration">3:52</span>
+          </div>
+          <div class="video-info">
+            <div class="video-meta-top">
+              <span class="video-category">OPM Cover</span>
+              <span class="video-date">5 months ago</span>
+            </div>
+            <h3 class="video-title">Moonlight Over Paris - Paolo Santos</h3>
+            <div class="video-stats">
+              <span class="video-stat">▶ 347 views</span>
+              <span class="video-stat">• Burn Larido</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fix You -->
+        <div class="video-card" data-category="burn" data-cursor="hover" onclick="openModal('ooPdi9uN9M8')">
+          <div class="video-thumbnail">
+            <img src="https://img.youtube.com/vi/ooPdi9uN9M8/maxresdefault.jpg" alt="Fix You" loading="lazy">
+            <div class="play-icon"></div>
+            <span class="video-duration">4:45</span>
+          </div>
+          <div class="video-info">
+            <div class="video-meta-top">
+              <span class="video-category">Rock Cover</span>
+              <span class="video-date">12 days ago</span>
+            </div>
+            <h3 class="video-title">Fix You - Coldplay</h3>
+            <div class="video-stats">
+              <span class="video-stat">▶ 79 views</span>
+              <span class="video-stat">• Burn Larido</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clips Section -->
+  <section class="clips-section" id="clips">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Short Clips</div>
+        <h2 class="section-title">Viral Moments</h2>
+        <p class="section-subtitle">Quick highlights from our sessions. Scroll to explore.</p>
+      </div>
+
+      <div class="clips-scroll">
+        <div class="clip-card" data-cursor="hover" onclick="openModal('Ugl0x6RalMQ')">
+          <div class="clip-thumbnail">
+            <img src="https://img.youtube.com/vi/Ugl0x6RalMQ/maxresdefault.jpg" alt="I Don't Want To Talk About It" loading="lazy">
+            <div class="clip-play">▶</div>
+          </div>
+          <div class="clip-info">
+            <h4 class="clip-title">I Don't Want To Talk About It</h4>
+            <div class="clip-views">▶ 1.2K views</div>
+          </div>
+        </div>
+
+        <div class="clip-card" data-cursor="hover" onclick="openModal('QPlaGWm6K7U')">
+          <div class="clip-thumbnail">
+            <img src="https://img.youtube.com/vi/QPlaGWm6K7U/maxresdefault.jpg" alt="10,000 Hours" loading="lazy">
+            <div class="clip-play">▶</div>
+          </div>
+          <div class="clip-info">
+            <h4 class="clip-title">10,000 Hours</h4>
+            <div class="clip-views">▶ 818 views</div>
+          </div>
+        </div>
+
+        <div class="clip-card" data-cursor="hover" onclick="openModal('856eoxcUa3s')">
+          <div class="clip-thumbnail">
+            <img src="https://img.youtube.com/vi/856eoxcUa3s/maxresdefault.jpg" alt="Hirap Kalimutan" loading="lazy">
+            <div class="clip-play">▶</div>
+          </div>
+          <div class="clip-info">
+            <h4 class="clip-title">Hirap Kalimutan</h4>
+            <div class="clip-views">▶ 209 views</div>
+          </div>
+        </div>
+
+        <div class="clip-card" data-cursor="hover" onclick="openModal('akAjy7v_ebo')">
+          <div class="clip-thumbnail">
+            <img src="https://img.youtube.com/vi/akAjy7v_ebo/maxresdefault.jpg" alt="Candy Mountains" loading="lazy">
+            <div class="clip-play">▶</div>
+          </div>
+          <div class="clip-info">
+            <h4 class="clip-title">Candy Mountains (Original)</h4>
+            <div class="clip-views">▶ 265 views</div>
+          </div>
+        </div>
+
+        <div class="clip-card" data-cursor="hover" onclick="openModal('MX33ragGCdQ')">
+          <div class="clip-thumbnail">
+            <img src="https://img.youtube.com/vi/MX33ragGCdQ/maxresdefault.jpg" alt="Walang Iba" loading="lazy">
+            <div class="clip-play">▶</div>
+          </div>
+          <div class="clip-info">
+            <h4 class="clip-title">Walang Iba</h4>
+            <div class="clip-views">▶ 263 views</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="gallery-section" id="gallery">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Visuals</div>
+        <h2 class="section-title">Session Moments</h2>
+        <p class="section-subtitle">Behind the scenes and intimate performance captures.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item reveal" data-cursor="hover">
+          <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=1200&auto=format&fit=crop&q=80" alt="Studio" loading="lazy">
+          <div class="gallery-overlay">
+            <h4 class="gallery-title">Studio Sessions</h4>
+            <p class="gallery-desc">Raw recording environment</p>
+          </div>
+        </div>
+        <div class="gallery-item reveal stagger-1" data-cursor="hover">
+          <img src="https://images.unsplash.com/photo-1525201548942-d8732f6617a0?w=800&auto=format&fit=crop&q=80" alt="Guitar" loading="lazy">
+          <div class="gallery-overlay">
+            <h4 class="gallery-title">Acoustic Guitar</h4>
+            <p class="gallery-desc">Maton EBG808TE</p>
+          </div>
+        </div>
+        <div class="gallery-item reveal stagger-2" data-cursor="hover">
+          <img src="https://images.unsplash.com/photo-1465847899078-b413929f7120?w=800&auto=format&fit=crop&q=80" alt="Intimate" loading="lazy">
+          <div class="gallery-overlay">
+            <h4 class="gallery-title">Intimate Setting</h4>
+            <p class="gallery-desc">Cebu City vibes</p>
+          </div>
+        </div>
+        <div class="gallery-item reveal stagger-3" data-cursor="hover">
+          <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800&auto=format&fit=crop&q=80" alt="Performance" loading="lazy">
+          <div class="gallery-overlay">
+            <h4 class="gallery-title">Live Performance</h4>
+            <p class="gallery-desc">Danao City sessions</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gear Section -->
+  <section class="gear-section" id="gear">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Equipment</div>
+        <h2 class="section-title">Our Setup</h2>
+        <p class="section-subtitle">Professional tools for authentic sound capture.</p>
+      </div>
+
+      <div class="gear-grid">
+        <div class="gear-card reveal" data-cursor="hover">
+          <div class="gear-icon">🎸</div>
+          <h3 class="gear-name">Acoustic Guitars</h3>
+          <p class="gear-desc">Maton EBG808TE, Martin D-28, and Taylor 814ce. Selected for warm, balanced tone and exceptional projection in intimate settings.</p>
+          <div class="gear-specs">
+            <span class="gear-spec">Maton</span>
+            <span class="gear-spec">Martin</span>
+            <span class="gear-spec">Taylor</span>
+          </div>
+        </div>
+
+        <div class="gear-card reveal stagger-1" data-cursor="hover">
+          <div class="gear-icon">🎤</div>
+          <h3 class="gear-name">Microphones</h3>
+          <p class="gear-desc">Neumann U87 Ai, Shure SM7B, and AKG C414. Industry standards for capturing vocals and instruments with pristine clarity.</p>
+          <div class="gear-specs">
+            <span class="gear-spec">Neumann</span>
+            <span class="gear-spec">Shure</span>
+            <span class="gear-spec">AKG</span>
+          </div>
+        </div>
+
+        <div class="gear-card reveal stagger-2" data-cursor="hover">
+          <div class="gear-icon">🎛️</div>
+          <h3 class="gear-name">Recording Interface</h3>
+          <p class="gear-desc">Universal Audio Apollo x8p with Heritage Edition plugins. Analog warmth meets digital precision for that signature Cool Flow sound.</p>
+          <div class="gear-specs">
+            <span class="gear-spec">Universal Audio</span>
+            <span class="gear-spec">Apollo</span>
+          </div>
+        </div>
+
+        <div class="gear-card reveal" data-cursor="hover">
+          <div class="gear-icon">🎚️</div>
+          <h3 class="gear-name">Mixing Environment</h3>
+          <p class="gear-desc">Acoustically treated room with Yamaha HS8 monitors and Sonarworks calibration. What you hear is exactly what was recorded.</p>
+          <div class="gear-specs">
+            <span class="gear-spec">Yamaha</span>
+            <span class="gear-spec">Sonarworks</span>
+          </div>
+        </div>
+
+        <div class="gear-card reveal stagger-1" data-cursor="hover">
+          <div class="gear-icon">🎬</div>
+          <h3 class="gear-name">Video Production</h3>
+          <p class="gear-desc">Sony A7III cameras with Sigma Art lenses. Cinematic 4K capture with shallow depth of field for that intimate visual aesthetic.</p>
+          <div class="gear-specs">
+            <span class="gear-spec">Sony</span>
+            <span class="gear-spec">Sigma</span>
+            <span class="gear-spec">4K</span>
+          </div>
+        </div>
+
+        <div class="gear-card reveal stagger-2" data-cursor="hover">
+          <div class="gear-icon">💡</div>
+          <h3 class="gear-name">Lighting</h3>
+          <p class="gear-desc">Aputure 120D II with light dome. Warm, natural lighting that complements the intimate acoustic atmosphere of our sessions.</p>
+          <div class="gear-specs">
+            <span class="gear-spec">Aputure</span>
+            <span class="gear-spec">Warm Temp</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="section-eyebrow">Get in Touch</div>
+          <h2>Let's Create Together</h2>
+          <p class="contact-desc">
+            Interested in collaborating? Want to book us for an intimate event? 
+            Or just want to say hello? We'd love to hear from you.
+          </p>
+
+          <div class="contact-links">
+            <a href="mailto:coolflow.cebu@gmail.com" class="contact-link" data-cursor="hover">
+              <div class="contact-link-icon">✉</div>
+              <div class="contact-link-text">
+                <h4>Email</h4>
+                <p>coolflow.cebu@gmail.com</p>
+              </div>
+            </a>
+            
+            <a href="https://youtube.com/@coolflow27" target="_blank" class="contact-link" data-cursor="hover">
+              <div class="contact-link-icon">▶</div>
+              <div class="contact-link-text">
+                <h4>YouTube</h4>
+                <p>@coolflow27</p>
+              </div>
+            </a>
+            
+            <a href="#" class="contact-link" data-cursor="hover">
+              <div class="contact-link-icon">📍</div>
+              <div class="contact-link-text">
+                <h4>Location</h4>
+                <p>Danao City, Cebu, Philippines</p>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" class="form-input" placeholder="Juan dela Cruz" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" class="form-input" placeholder="juan@example.com" required>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" class="form-input" placeholder="Collaboration request" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" class="form-input" placeholder="Tell us about your project..." required></textarea>
+          </div>
+          
+          <button type="submit" class="submit-btn" data-cursor="hover">
+            Send Message →
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">COOL FLOW</div>
+          <p class="footer-tagline">"Raw sound. Honest vocals. Intimate sessions from the heart of Cebu."</p>
+          <div class="footer-socials">
+            <a href="https://youtube.com/@coolflow27" class="footer-social" data-cursor="hover">▶</a>
+            <a href="#" class="footer-social" data-cursor="hover">f</a>
+            <a href="#" class="footer-social" data-cursor="hover">IG</a>
+            <a href="#" class="footer-social" data-cursor="hover">♪</a>
+          </div>
+        </div>
+        
+        <div>
+          <h4 class="footer-heading">Navigate</h4>
+          <ul class="footer-links">
+            <li><a href="#artists" class="footer-link" data-cursor="hover">Artists</a></li>
+            <li><a href="#videos" class="footer-link" data-cursor="hover">Videos</a></li>
+            <li><a href="#clips" class="footer-link" data-cursor="hover">Clips</a></li>
+            <li><a href="#gallery" class="footer-link" data-cursor="hover">Gallery</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="footer-heading">Content</h4>
+          <ul class="footer-links">
+            <li><a href="#gear" class="footer-link" data-cursor="hover">Equipment</a></li>
+            <li><a href="#" class="footer-link" data-cursor="hover">Originals</a></li>
+            <li><a href="#" class="footer-link" data-cursor="hover">Covers</a></li>
+            <li><a href="#contact" class="footer-link" data-cursor="hover">Contact</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="footer-heading">Legal</h4>
+          <ul class="footer-links">
+            <li><a href="#" class="footer-link" data-cursor="hover">Privacy Policy</a></li>
+            <li><a href="#" class="footer-link" data-cursor="hover">Terms of Use</a></li>
+            <li><a href="#" class="footer-link" data-cursor="hover">Licensing</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p class="footer-copyright">© 2026 Cool Flow. All rights reserved.</p>
+        <div class="footer-location">
+          <span>📍</span>
+          <span>Made with ♥ in Danao City, Cebu</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Loader
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('hidden');
+      }, 2000);
+    });
+
+    // Custom Cursor
+    const cursor = document.getElementById('cursor');
+    const cursorDot = document.getElementById('cursorDot');
+    let mouseX = 0, mouseY = 0;
+    let cursorX = 0, cursorY = 0;
+    let dotX = 0, dotY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    function animateCursor() {
+      // Smooth follow for outer cursor
+      cursorX += (mouseX - cursorX) * 0.15;
+      cursorY += (mouseY - cursorY) * 0.15;
+      cursor.style.left = cursorX + 'px';
+      cursor.style.top = cursorY + 'px';
+
+      // Faster follow for dot
+      dotX += (mouseX - dotX) * 0.5;
+      dotY += (mouseY - dotY) * 0.5;
+      cursorDot.style.left = dotX + 'px';
+      cursorDot.style.top = dotY + 'px';
+
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    // Cursor hover effects
+    document.querySelectorAll('[data-cursor="hover"]').forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+      el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+      el.addEventListener('mousedown', () => cursor.classList.add('click'));
+      el.addEventListener('mouseup', () => cursor.classList.remove('click'));
+    });
+
+    // Navigation
+    const navbar = document.getElementById('navbar');
+    let lastScroll = 0;
+
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+      
+      if (currentScroll > 100) {
+        navbar.classList.add('visible');
+      } else {
+        navbar.classList.remove('visible');
+      }
+      
+      lastScroll = currentScroll;
+    });
+
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenuBtn.classList.toggle('active');
+      navLinks.classList.toggle('active');
+    });
+
+    // Close mobile menu on link click
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenuBtn.classList.remove('active');
+        navLinks.classList.remove('active');
+      });
+    });
+
+    // Scroll Reveal
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          
+          // Also activate section headers
+          if (entry.target.classList.contains('section-header')) {
+            entry.target.classList.add('in-view');
+          }
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal, .section-header').forEach(el => observer.observe(el));
+
+    // Video Filtering
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const videoCards = document.querySelectorAll('.video-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Update active button
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+
+        // Filter videos with animation
+        videoCards.forEach(card => {
+          const categories = card.dataset.category.split(' ');
+          
+          if (filter === 'all' || categories.includes(filter)) {
+            card.classList.remove('hidden');
+            setTimeout(() => {
+              card.style.opacity = '1';
+              card.style.transform = 'scale(1)';
+            }, 10);
+          } else {
+            card.style.opacity = '0';
+            card.style.transform = 'scale(0.9)';
+            setTimeout(() => {
+              card.classList.add('hidden');
+            }, 300);
+          }
+        });
+      });
+    });
+
+    // Video Modal
+    function openModal(videoId) {
+      const modal = document.getElementById('videoModal');
+      const iframe = document.getElementById('modalIframe');
+      iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`;
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(event) {
+      if (event && event.target !== event.currentTarget && !event.target.classList.contains('modal-close')) {
+        return;
+      }
+      const modal = document.getElementById('videoModal');
+      const iframe = document.getElementById('modalIframe');
+      iframe.src = '';
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // Keyboard shortcut to close modal
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // Form Handling
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.submit-btn');
+      const originalText = btn.innerHTML;
+      
+      btn.innerHTML = 'Sending...';
+      btn.disabled = true;
+      
+      setTimeout(() => {
+        btn.innerHTML = 'Message Sent! ✓';
+        btn.style.background = '#4ade80';
+        
+        // Show toast
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 4000);
+        
+        setTimeout(() => {
+          btn.innerHTML = originalText;
+          btn.disabled = false;
+          btn.style.background = '';
+          e.target.reset();
+        }, 3000);
+      }, 1500);
+    }
+
+    // Smooth Scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          const offsetTop = target.offsetTop - 80; // Account for fixed nav
+          window.scrollTo({
+            top: offsetTop,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // Magnetic Button Effect
+    document.querySelectorAll('.btn-magnetic').forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        
+        btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
+      });
+      
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = '';
+      });
+    });
+
+    // Parallax for Hero Video
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      const heroVideo = document.querySelector('.hero-video');
+      if (heroVideo && scrolled < window.innerHeight) {
+        heroVideo.style.transform = `scale(1.1) translateY(${scrolled * 0.5}px)`;
+      }
+    });
+
+    // 3D Tilt Effect for Artist Cards
+    document.querySelectorAll('.artist-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        
+        const rotateX = (y - centerY) / 20;
+        const rotateY = (centerX - x) / 20;
+        
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
+      });
+      
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    // Text Scramble Effect for Logo
+    class TextScramble {
+      constructor(el) {
+        this.el = el;
+        this.chars = '!<>-_\\/[]{}—=+*^?#________';
+        this.update = this.update.bind(this);
+      }
+      
+      setText(newText) {
+        const oldText = this.el.innerText;
+        const length = Math.max(oldText.length, newText.length);
+        const promise = new Promise((resolve) => this.resolve = resolve);
+        this.queue = [];
+        
+        for (let i = 0; i < length; i++) {
+          const from = oldText[i] || '';
+          const to = newText[i] || '';
+          const start = Math.floor(Math.random() * 40);
+          const end = start + Math.floor(Math.random() * 40);
+          this.queue.push({ from, to, start, end });
+        }
+        
+        cancelAnimationFrame(this.frameRequest);
+        this.frame = 0;
+        this.update();
+        return promise;
+      }
+      
+      update() {
+        let output = '';
+        let complete = 0;
+        
+        for (let i = 0, n = this.queue.length; i < n; i++) {
+          let { from, to, start, end, char } = this.queue[i];
+          
+          if (this.frame >= end) {
+            complete++;
+            output += to;
+          } else if (this.frame >= start) {
+            if (!char || Math.random() < 0.28) {
+              char = this.randomChar();
+              this.queue[i].char = char;
+            }
+            output += `<span class="text-scramble" style="color: var(--accent)">${char}</span>`;
+          } else {
+            output += from;
+          }
+        }
+        
+        this.el.innerHTML = output;
+        
+        if (complete === this.queue.length) {
+          this.resolve();
+        } else {
+          this.frameRequest = requestAnimationFrame(this.update);
+          this.frame++;
+        }
+      }
+      
+      randomChar() {
+        return this.chars[Math.floor(Math.random() * this.chars.length)];
+      }
+    }
+
+    // Initialize scramble on hover for logo
+    const logo = document.querySelector('.nav-logo');
+    const fx = new TextScramble(logo);
+    let counter = 0;
+    
+    logo.addEventListener('mouseenter', () => {
+      fx.setText('COOL FLOW');
+    });
+  </script>
+</body>
+</html>
